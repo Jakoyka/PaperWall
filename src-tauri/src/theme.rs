@@ -39,10 +39,9 @@ pub fn resolve(name: &str) -> ThemeSpec {
     if name == "clear" && clear_supported() {
         return ThemeSpec { key: "clear", bg: (0, 0, 0, 0) };
     }
-    if name == "light" {
-        return ThemeSpec { key: "light", bg: (0xf3, 0xf3, 0xf3, 0xff) };
-    }
-    ThemeSpec { key: "dark", bg: (0x20, 0x20, 0x20, 0xff) }
+    // Native background stays transparent for every theme; the page's CSS paints the solid colour.
+    let key = if name == "light" { "light" } else { "dark" };
+    ThemeSpec { key, bg: (0, 0, 0, 0) }
 }
 
 #[cfg(target_os = "windows")]
@@ -51,19 +50,14 @@ pub fn apply(window: &WebviewWindow, name: &str) -> &'static str {
     use tauri::utils::WindowEffect;
 
     let spec = resolve(name);
-    let _ = window.set_background_color(Some(Color(spec.bg.0, spec.bg.1, spec.bg.2, spec.bg.3)));
-
-    let effects = if spec.key == "clear" {
-        Some(WindowEffectsConfig {
+    if spec.key == "clear" {
+        let _ = window.set_effects(Some(WindowEffectsConfig {
             effects: vec![WindowEffect::Acrylic],
             state: None,
             radius: None,
             color: Some(Color(0, 0, 0, 0)),
-        })
-    } else {
-        None // clears any previously-applied effect when switching back to dark/light
-    };
-    let _ = window.set_effects(effects);
+        }));
+    }
     spec.key
 }
 

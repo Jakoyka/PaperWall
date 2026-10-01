@@ -34,14 +34,30 @@ export default function App() {
 }
 
 // Applies the chosen theme: colours for the page (data-theme), for the Fluent parts, and for the window itself.
+const nextPaint = () =>
+  new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
 function Themed() {
   const { state, ready } = useAppState();
   const theme = effectiveTheme(state.theme);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    if (ready) api.applyTheme(theme);
-  }, [theme, ready]);
+  const root = document.documentElement;
+  if (!ready) { root.dataset.theme = theme; return undefined; }
+
+  let cancelled = false;
+  (async () => {
+    if (theme === 'clear') {
+      await api.applyTheme(theme);                 // glass on first
+      if (!cancelled) root.dataset.theme = theme;  // then go transparent
+    } else {
+      root.dataset.theme = theme;                  // solid colour; glass (if any) stays hidden underneath
+      api.applyTheme(theme);
+    }
+  })();
+
+  return () => { cancelled = true; };
+}, [theme, ready]);
 
   return (
     <FluentProvider theme={fluentThemes[theme]} style={{ height: '100%', background: 'transparent' }}>

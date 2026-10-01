@@ -4,6 +4,8 @@ import { invoke } from '@tauri-apps/api/core';
 import App from './App.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import './styles.css';
+import api from './api.js';
+document.documentElement.dataset.theme = api.initialTheme;
 
 const root = createRoot(document.getElementById('root'));
 
