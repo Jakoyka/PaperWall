@@ -8,12 +8,12 @@ Built with React + Fluent UI on Tauri 2 (Rust backend, system WebView2, no bundl
 
 <table>
   <tr>
-    <td><img src="docs/screenshot-1.png" alt="PaperWall 1" /></td>
-    <td><img src="docs/screenshot-2.png" alt="PaperWall 2" /></td>
+    <td><img src="docs/paperwall-1.webp" alt="PaperWall 1" /></td>
+    <td><img src="docs/paperwall-2.webp" alt="PaperWall 2" /></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshot-3.png" alt="PaperWall 3" /></td>
-    <td><img src="docs/screenshot-4.png" alt="PaperWall 4" /></td>
+    <td><img src="docs/paperwall-3.webp" alt="PaperWall 3" /></td>
+    <td><img src="docs/paperwall-4.webp" alt="PaperWall 4" /></td>
   </tr>
 </table>
 
