@@ -6,9 +6,16 @@ Also works as a lightweight gallery for keeping image collections organized: wal
 
 Built with React + Fluent UI on Tauri 2 (Rust backend, system WebView2, no bundled Chromium).
 
-![PaperWall screenshot](docs/screenshot.png)
-![Dark theme](docs/screenshot-dark.png)
-![Preview](docs/screenshot-light.png)
+<table>
+  <tr>
+    <td><img src="docs/screenshot-1.png" alt="PaperWall 1" /></td>
+    <td><img src="docs/screenshot-2.png" alt="PaperWall 2" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshot-3.png" alt="PaperWall 3" /></td>
+    <td><img src="docs/screenshot-4.png" alt="PaperWall 4" /></td>
+  </tr>
+</table>
 
 ## Download
 

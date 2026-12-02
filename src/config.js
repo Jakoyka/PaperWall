@@ -2,10 +2,10 @@
 export const PROFILE = {
   name: 'Jakoyka',
   role: 'Developer/Designer',
-  instagram: 'https://instagram.com/jakoyka',
+  instagram: 'https://instagram.com/jakoyka_',
   github: 'https://github.com/Jakoyka',
-  email: 'tvoyreserve@gmail.com',
-  support: 'tvoyreserve@gmail.com', // where the "Support" link goes
+  email: 'personal@jakoyka.com',
+  support: 'personal@jakoyka.com', // where the "Support" link goes
 };
 
 export const APP = {
